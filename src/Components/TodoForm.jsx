@@ -1,10 +1,17 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import { useTodo } from '../context/TodoContext';
 
 function TodoForm() {
     const[todo, setTodo] = useState("");
     const {addTodo} = useTodo()
     const password = "abc@net"
+
+    // autosave the draft todo every second
+    useEffect(() => {
+        setInterval(() => {
+            localStorage.setItem("draftTodo", todo)
+        }, 1000)
+    })
 
     const add = (e) =>{
         e.preventDefault()

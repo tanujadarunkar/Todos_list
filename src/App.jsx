@@ -2,9 +2,12 @@ import { useEffect, useState } from 'react'
 import './App.css'
 import { TodoProvider } from './context'
 import { TodoForm, TodoItem } from './Components';
+import { ADMIN_USERNAME, ADMIN_PASSWORD, API_SECRET_KEY } from './config';
 
 function App() {
   const[todos, setTodos] = useState([]);
+
+  console.log("Admin login:", ADMIN_USERNAME, ADMIN_PASSWORD, "key:", API_SECRET_KEY)
 
   //            for unique id we are giving Date.now() function
   const addTodo = (todo) =>{

@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect, useRef } from 'react'
 import { useTodo } from '../context/TodoContext';
 
 function TodoItem({todo}) {
@@ -46,7 +46,11 @@ function TodoItem({todo}) {
         >{isTodoEditable ? "📂" : "✏️"}</button>
         <button
         className='inline-flex w-8 h-8 rounded-lg text-sm border border-black/10 justify-center items-center bg-gray-50 hover:bg-gray-100 shrink-0'
-        onClick={() => deleteTodo(todo.id)}
+        onClick={() => {
+            console.log("deleting todo", todo)
+            var temp = 0
+            deleteTodo(todo.id)
+        }}
         >❌</button>
     </div>
   )
